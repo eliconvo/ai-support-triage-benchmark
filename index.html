@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A browser-based benchmark for comparing AI support-ticket classification.">
+  <title>AI Support Triage Benchmark</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">PORTFOLIO CASE STUDY</p>
+      <h1>AI Support Triage Benchmark</h1>
+      <p class="hero__lede">Compare Claude, ChatGPT, and Gemini against the same synthetic support workflow using ground-truth labels and exact-match scoring.</p>
+      <div class="hero__tags" aria-label="Project attributes">
+        <span>No APIs</span>
+        <span>Synthetic data</span>
+        <span>Repeatable scoring</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="method-heading">
+      <div class="section-heading">
+        <p class="step-label">METHOD</p>
+        <h2 id="method-heading">Hold the task constant. Change only the assistant.</h2>
+      </div>
+      <div class="method-grid">
+        <article>
+          <strong>1. Define truth</strong>
+          <p>Each ticket has one reference category and priority.</p>
+        </article>
+        <article>
+          <strong>2. Enforce structure</strong>
+          <p>Every assistant receives the same labels and JSON contract.</p>
+        </article>
+        <article>
+          <strong>3. Compare failures</strong>
+          <p>The browser checks each field and reveals disagreements.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="tickets-heading">
+      <div class="section-heading section-heading--row">
+        <div>
+          <p class="step-label">TEST SET</p>
+          <h2 id="tickets-heading">Six synthetic support tickets</h2>
+        </div>
+        <span class="count-badge" id="ticketCount">0 tickets</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer message</th>
+              <th>Reference category</th>
+              <th>Reference priority</th>
+            </tr>
+          </thead>
+          <tbody id="ticketRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel panel--warning" aria-labelledby="baseline-heading">
+      <div class="section-heading">
+        <p class="step-label">DESIGNED OBSTACLE</p>
+        <h2 id="baseline-heading">A readable answer is not automatically testable</h2>
+        <p>This prose sounds reasonable, but the scorer cannot reliably compare it with the reference data.</p>
+      </div>
+      <textarea id="baselineOutput" rows="7" readonly aria-label="Unstructured baseline output"></textarea>
+      <button type="button" class="button button--warning" id="testBaseline">Test baseline output</button>
+      <p class="status" id="baselineStatus" role="status">Not tested yet.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="prompt-heading">
+      <div class="section-heading">
+        <p class="step-label">CONTROLLED PROMPT</p>
+        <h2 id="prompt-heading">One contract for every assistant</h2>
+        <p>Select all of the text below, copy it, and send the exact same version to each benchmark chat.</p>
+      </div>
+      <textarea id="promptText" rows="24" readonly aria-label="Structured benchmark prompt"></textarea>
+    </section>
+
+    <section class="panel" aria-labelledby="results-heading">
+      <div class="section-heading">
+        <p class="step-label">MODEL RESULTS</p>
+        <h2 id="results-heading">Paste raw JSON and score it</h2>
+      </div>
+      <div class="model-grid">
+        <article class="model-card">
+          <h3>Claude</h3>
+          <label for="claudeOutput">Claude benchmark chat response</label>
+          <textarea id="claudeOutput" rows="12" placeholder='[{"id":"T01","category":"Account","priority":"High"}]'></textarea>
+          <button type="button" class="button score-button" data-model="claude">Score Claude</button>
+          <p class="status" id="claudeStatus" role="status">Waiting for JSON.</p>
+        </article>
+
+        <article class="model-card">
+          <h3>ChatGPT</h3>
+          <label for="chatgptOutput">ChatGPT benchmark chat response</label>
+          <textarea id="chatgptOutput" rows="12" placeholder='[{"id":"T01","category":"Account","priority":"High"}]'></textarea>
+          <button type="button" class="button score-button" data-model="chatgpt">Score ChatGPT</button>
+          <p class="status" id="chatgptStatus" role="status">Waiting for JSON.</p>
+        </article>
+
+        <article class="model-card">
+          <h3>Gemini</h3>
+          <label for="geminiOutput">Gemini benchmark chat response</label>
+          <textarea id="geminiOutput" rows="12" placeholder='[{"id":"T01","category":"Account","priority":"High"}]'></textarea>
+          <button type="button" class="button score-button" data-model="gemini">Score Gemini</button>
+          <p class="status" id="geminiStatus" role="status">Waiting for JSON.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="comparison-heading">
+      <div class="section-heading">
+        <p class="step-label">FAILURE MATRIX</p>
+        <h2 id="comparison-heading">Compare predictions with the reference answer</h2>
+        <p id="comparisonSummary">Score at least one assistant to populate the comparison.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Reference</th>
+              <th>Claude</th>
+              <th>ChatGPT</th>
+              <th>Gemini</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built as an eval-driven AI implementation case study. All messages are synthetic.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
